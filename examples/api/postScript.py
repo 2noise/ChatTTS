@@ -229,11 +229,10 @@ def main():
         response.raise_for_status()
         with zipfile.ZipFile(BytesIO(response.content), "r") as zip_ref:
             tgt = args.tgt
-            # filename=args.filename
             os.makedirs(tgt, exist_ok=True)
             zip_ref.extractall(tgt)
-            print(f"Extracted files:{tgt}/{filename}")
-            # print(tgt)
+            for name in zip_ref.namelist():
+                print(f"Extracted file: {os.path.join(tgt, name)}")
     except requests.exceptions.RequestException as e:
         print(f"Request Error: {e}")
 
